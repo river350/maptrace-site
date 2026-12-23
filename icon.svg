@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#141420"/>
+      <stop offset="100%" stop-color="#08080d"/>
+    </radialGradient>
+    <linearGradient id="route" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5cc8ff"/>
+      <stop offset="55%" stop-color="#c9a2ff"/>
+      <stop offset="100%" stop-color="#ff64c8"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- faint background traces -->
+  <g stroke="#2a2a3a" stroke-width="3" fill="none" opacity="0.5" stroke-linecap="round">
+    <path d="M120 300 L170 250 L150 200 L210 170"/>
+    <path d="M360 360 L330 300 L380 270"/>
+    <path d="M150 380 L220 350 L260 380"/>
+  </g>
+  <!-- main glowing route (great-circle arc) -->
+  <path d="M132 372 C 200 220, 320 300, 392 132" fill="none" stroke="url(#route)"
+        stroke-width="16" stroke-linecap="round" filter="url(#glow)"/>
+  <!-- home node (bright) -->
+  <circle cx="132" cy="372" r="20" fill="#eaf4ff" filter="url(#glow)"/>
+  <!-- destination pin -->
+  <circle cx="392" cy="132" r="15" fill="#ff8ad6" filter="url(#glow)"/>
+</svg>
